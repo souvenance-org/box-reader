@@ -22,7 +22,8 @@ Use the first of these that is there.
    several Boxes, `model` without `box` lists them; give `box` after that.
 2. **box-cli** (`box-cli …`, or `python3 -m box_cli …`; `pip install box-cli`): `info`, `ls <box> [--type T]
    [--class C]`, `show <box> <item>` (by title, id or id prefix), `path <box> <a> <b> [--classes]`, `diff <a> <b>`
-   (what changed between two Boxes), `validate`. Add `--json` for machine output.
+   (what changed between two Boxes), `validate`. Add `--json` for machine output. `mcp` and rule
+   members in the crate (§3) need 0.1.3 or later (`pip install -U box-cli`).
 3. **The files.** A `.mem` is a zip of one folder (§6). Read entry names as UTF-8.
 
 The tools answer in sentences and leave things out: a source's address, an item's note and text, where an item came
@@ -46,11 +47,16 @@ from, a class's definition, the sentences about classes (§3). For those use `bo
   list. Give the value as the Box writes it; convert only when asked, and say you did. Some kinds are written as
   strings: `decimal` (exact, do not round it), `money` (its unit is the currency), `time` (24 hours), `duration`
   (ISO 8601: `PT2H30M` is 2 hours 30 minutes) and `network` (an IP or MAC address). Others are `choice` and `link`.
-- **Born of a person with a contact card:** the app shows the card's `BDAY` (when it has a year) as "Born", over a
-  Born in the sidecar, and never writes it there. The tools do not read it: look in the `.vcf`.
+- **Born of a person with a contact card:** the card's `BDAY` (when it has a year) is the person's Born, over a
+  Born in the sidecar, and the app never writes it there. Build 130 reads it only for a relation's value that
+  follows Born; from Build 131 the app shows it as the person's Born. box-cli 0.1.3 does not read it, later versions
+  do: when the tools give a contact no Born, look in the `.vcf`.
 - **A fact** is a relation between two things, read by its word from one end and by its inverse from the other:
   "Io orbits Jupiter", "Jupiter is orbited by Io". The direction matters: never turn a word round without its inverse.
-  A relation can carry values of its own ("visited", Closest approach: 4200 km) and a note.
+  A relation can carry values of its own ("visited", Closest approach: 4200 km) and a note. Such a value may
+  follow a property of the thing at the relation's `to` end (its row's `follows`: "Child born" follows the child's
+  "Born"). The app copies it when the relation is made and when the thing's value changes. It is a copy: where the
+  two differ, the thing's own value is the original, and one removed there stays on the relation.
 - **A relation word's from → to** (in `model`) says which classes it is meant to join. A fact that does not fit is a
   loose end (`box-cli validate`, W01). It may be a mistake, or left on purpose as an exercise: report it, do not fix it.
 - **A sentence** is a relation between two *classes* with a quantifier (`some`, `only`, `value`, `atLeast`, `atMost`,
@@ -59,8 +65,14 @@ from, a class's definition, the sentences about classes (§3). For those use `bo
   A class's `conditions` say the same kind of thing in a form a quantifier cannot.
 - **A rule** is a class's definition: "a Vegetarian pizza is exactly a Pizza that has no Meat topping". Its members
   follow from the facts rather than being written down. "No Meat topping" means none is in the Box. `members`, `ls`
-  and `show` count only what is written "is a": the members a rule finds are in `ro-crate-metadata.json` (when
-  `box-cli info` says the export is current), else work them out and say that you did.
+  and `show` count only what is written "is a". The app at Build 130 and box-cli since 8 December 2026 also write
+  the members a rule finds into `ro-crate-metadata.json`, the class among the thing's `@type`. A crate from before
+  has none, and `box-cli info` still calls it current: that only means the files have not changed since the export,
+  and the crate does not say which it is. So when the crate shows no member of a rule beyond those written "is a",
+  work them out from the definition and say that you did.
+- A rule may say a property **has no value** (`empty`): it holds for a thing the property is not set on, where any
+  other comparison leaves such a thing undecided. The crate does not write a definition that holds one: read it in
+  the class's sidecar.
 - **symmetric, transitive, functional** on a word (in `model`) say how it may be read: both ways, along a chain, or
   to one thing at most.
 
@@ -116,7 +128,7 @@ Sort what you report into these, and say which it is when it matters to the answ
     │                             qualifiers, properties, note, rating, emoji, quantifier
     ├── relation-labels.json      the model's rows: relation words (label, inverse, domain, range, symmetric,
     │                             transitive, functional) and properties (label, value, unit, domain, required,
-    │                             many, choices)
+    │                             many, choices, follows)
     ├── stack.json, film.json     the order of the Stack's sheets and of the film, when there is one
     ├── questions.json            questions the Box keeps, when there are any
     └── memory.json               id, name, exportedAt, madeBy, email, orcid, affiliation, ror, license, address
@@ -145,6 +157,10 @@ Sort what you report into these, and say which it is when it matters to the answ
 - Hidden files, `ro-crate-metadata.json`, `ro-crate-preview.html`, `ro-crate-preview_files/` and the viewer's
   `index.html` (it has `<meta name="generator" content="Souvenance Box viewer">`; any other `index.html` is an item)
   are derived: not items. The crate is the same Box as JSON-LD, for a reader that knows RO-Crate.
+- The crate names every item, row and relation `urn:uuid:<id>`. In a Box whose `memory.json` has an `address`
+  (where it is on the web; `box-cli web` writes it) they are `<address>#<id>`, the id in lower case, and a row's
+  inverse `<address>#inverse-<id>`; the Box's own id stays a `urn:uuid:`. The app at Build 130 does not read the
+  address and drops it when the Box is unpacked.
 - In the crate a relation is a statement with `from`, `word`, `to` and `edgeType`; a sentence (§3) also has
   `quantifier`, and `quantifierCount` where it counts. `itemType` is an item's type. What these and the crate's other
   Souvenance terms mean is defined at <https://w3id.org/souvenance/ns>, which is authoritative for them.
