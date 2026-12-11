@@ -39,8 +39,8 @@ about a Box.
 The skill is one file and needs nothing. It reads best with `box-cli` on the path (`pip install box-cli`) or the Box
 tools below. Without either it reads the `.mem` as the zip it is.
 
-`mcp` needs box-cli 0.1.3 or later (`pip install -U box-cli`). The skill describes a Box as Build 131 of the app
-writes it.
+`mcp` needs box-cli 0.1.3 or later (`pip install -U box-cli`); its `show` and `path` tools need a version later than
+0.1.4. The skill describes a Box as Build 131 of the app writes it.
 
 ## The Box tools (MCP)
 
