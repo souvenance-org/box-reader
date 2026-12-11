@@ -74,3 +74,5 @@ folder). Give the folder as a full path: `~` is not expanded in a config file.
 
 The format it describes is [`box-fixtures/Format.md`](../box-fixtures/Format.md); where the two differ, that one is right.
 The terms a Box adds to schema.org in its RO-Crate are defined at <https://w3id.org/souvenance/ns>.
+
+More for developers: <https://sunshine-it.eu/souvenance/developers/>
