@@ -9,6 +9,21 @@ the agent the tools to look things up in one. To try it, ask about one of the Bo
 
 ## Install
 
+### With Claude
+
+**[Add box-reader and box-maker to Claude](https://claude.ai/new?q=Install%20the%20box-reader%20and%20box-maker%20skills%20from%20https%3A%2F%2Fgithub.com%2Fsouvenance-org%2Fbox-reader)**
+
+The link opens Claude with the request written for you. Send it, and Claude puts both skills up for you to save.
+Nothing is added to your account until you save it. [box-maker](../box-maker) makes a Box about a topic: the two go together.
+
+If the link does not fill in the request, send Claude this:
+
+> Install the box-reader and box-maker skills from https://github.com/souvenance-org/box-reader
+
+If your Claude cannot read GitHub or offer skills, install by hand.
+
+### By hand
+
 Copy this folder, keeping its name `box-reader`, to where your agent looks for skills, then start a new session and ask
 about a Box.
 
