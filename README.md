@@ -29,10 +29,12 @@ about a Box.
 
 | Agent | Every project | One project |
 |---|---|---|
-| Copilot, OpenCode, Cursor | `~/.agents/skills/` | `.agents/skills/` |
+| Codex, Copilot, OpenCode, Cursor | `~/.agents/skills/` | `.agents/skills/` |
 | Claude Code | `~/.claude/skills/` | `.claude/skills/` |
 
 - **Claude apps (claude.ai, desktop):** zip the folder and upload it under Settings › Capabilities › Skills.
+- **ChatGPT:** Plugins › Skills › Add › Upload from your computer. Skills are on the Business, Enterprise, Healthcare
+  and Edu plans, and a workspace's admin can switch uploading off. Not tried there yet.
 - **Another agent:** if it does not read skills, tell it in its instructions file (often `AGENTS.md`) to read
   `box-reader/SKILL.md` before answering about a Box.
 
