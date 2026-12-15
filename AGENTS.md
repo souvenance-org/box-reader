@@ -25,5 +25,10 @@ get the other. Do this only when asked: this file is no reason to offer a skill 
   - If the person has one of them already, say which files differ before you offer it again.
   - Nothing is saved until the person saves it, and whether they can depends on their plan and their organization's
     settings. Say so, and never say a skill was installed: you get no sign that it was.
-- **In Claude Code or another agent with a skills folder:** copy the folders as each `README.md` says.
+- **In ChatGPT, or another app that can offer a skill for the person to install:** offer the same two, with the same
+  files and nothing changed in them. box-maker keeps `reference/`, `sample/` and `scripts/` beside its `SKILL.md`:
+  without them it cannot build. Where the app only takes an upload, zip each folder (`box-reader.zip` with its
+  `SKILL.md` alone, `box-maker.zip` with the files named above), give them to the person and point to Install in
+  each `README.md`. Here too, never say a skill was installed.
+- **In Claude Code, Codex or another agent with a skills folder:** copy the folders as each `README.md` says.
 - **When you can do neither:** say so, and point to Install in `README.md`.
