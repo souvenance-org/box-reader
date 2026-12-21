@@ -3,6 +3,7 @@
 An [Agent Skill](https://agentskills.io) that reads a [Souvenance](https://sunshine-it.eu/souvenance/) Box and answers from it. It tells the agent
 how a Box says things ("is a", "is a kind of", values, relation words, sentences and rules), and what to trust: a fact
 with a source, a thing a person checked, and a thing whose **Checked** is no, which a model wrote from memory.
+Cite as: Bas Meijer, *box-reader*, Zenodo, [doi:10.5281/zenodo.25503478](https://doi.org/10.5281/zenodo.25503478) (all versions).
 
 It goes with [box-maker](../box-maker), which makes a Box, and with [box-cli](../box_cli), whose `mcp` command gives
 the agent the tools to look things up in one. To try it, ask about one of the Boxes in [box-examples](../box-examples).
