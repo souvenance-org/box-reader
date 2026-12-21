@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use box-reader, please cite it as below."
+type: software
+title: box-reader
+abstract: "An agent skill, in the open Agent Skills format, that reads a Souvenance Box (.mem) and answers from it, saying how far each fact can be trusted."
+authors:
+  - given-names: Bas
+    family-names: Meijer
+    affiliation: Sunshine IT
+    orcid: "https://orcid.org/0009-0000-7483-5228"
+license: MIT
+repository-code: "https://github.com/souvenance-org/box-reader"
+url: "https://sunshine-it.eu/souvenance/"
+keywords:
+  - agent skill
+  - knowledge graph
+  - linked data
+  - provenance
+  - Souvenance
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25497075"
+    description: "The Box format: a Souvenance Box, the format box-reader reads"
+  - type: doi
+    value: "10.5281/zenodo.25501992"
+    description: "box-cli, all versions, whose mcp command gives the agent its tools"
